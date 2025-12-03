@@ -1,0 +1,26 @@
+{
+  "response": {
+    "status": true,
+    "data": {
+      "authResponse": {
+        "iCode": "abc123",
+        "fullName": "QA Tester",
+        "email": "qa@nowasys.com",
+        "gender": "Male",
+        "city": "Lahore",
+        "state": "Punjab",
+        "phoneNumber": "+923290100066",
+        "country": "faizan@gmail.com",
+        "postalCode": 54000,
+        "address": "35 Ext Judicial Colony, Lahore",
+        "age": 18,
+        "passportNumber": "PA090443",
+        "licenseNumber": "A123B543",
+        "about": "Hi, My name is QA tester and I am working in nowasys LTD.",
+        "avatar": "uploads/categories/9d3acfeb5b40c0d8361f6dcf2ceaa51b.png",
+        "firebaseCustomToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9",
+        "jwt": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9"
+      }
+    }
+  }
+}

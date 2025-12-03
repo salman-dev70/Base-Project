@@ -1,0 +1,2 @@
+C:/Users/Al Hafiz Enterprises/Desktop/BaseProject/android/app/.cxx/Debug/6t1x2t73/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/Al Hafiz Enterprises/Desktop/BaseProject/android/app/.cxx/Debug/6t1x2t73/arm64-v8a/CMakeFiles/rebuild_cache.dir
