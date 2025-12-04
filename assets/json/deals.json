@@ -1,0 +1,19 @@
+{
+    "deals": [
+      {
+        "id": 1,
+        "name": "50% Off Jackets",
+        "image": "assets/images/jacket.jpg",
+        "oldPrice": 5000,
+        "newPrice": 2500
+      },
+      {
+        "id": 2,
+        "name": "Buy 1 Get 1 Free - T-Shirts",
+        "image": "assets/images/T shirt.jpg",
+        "oldPrice": 2000,
+        "newPrice": 2000
+      }
+    ]
+  }
+  

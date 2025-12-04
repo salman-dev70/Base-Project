@@ -162,6 +162,7 @@ class LoginScreen extends StatelessWidget {
                               password:
                                   controller.passwordController.value.text);
                           controller.getAuthData(signInBody);
+                          Get.to(RouteNames.homeScreen);
                         } else {
                           // Show error messages or focus on the field with the error
                           controller.loading.value = false;

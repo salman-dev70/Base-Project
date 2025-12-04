@@ -1,0 +1,17 @@
+{
+  "response": {
+    "status": true,
+    "data": {
+      "authResponse": {
+        "iCode": "abc123",
+        "fullName": "Salman",
+        "email": "Salman@gmail.com",
+        "gender": "Male",
+        "city": "Lahore",
+        "phoneNumber": "+923290100066",
+        "avatar": "assets/images/avatar.png",
+        "about": "Hi, My name is Salman and I am working in TecSpine."
+      }
+    }
+  }
+}

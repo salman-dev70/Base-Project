@@ -1,4 +1,3 @@
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -11,9 +10,8 @@ part 'data_model.g.dart';
 class DataModel with _$DataModel {
   const factory DataModel({
     AuthResponse? authResponse,
-      }) = _DataModel;
+  }) = _DataModel;
 
-factory DataModel.fromJson(Map<String, Object?> json)
-=> _$DataModelFromJson(json);
-
+  factory DataModel.fromJson(Map<String, Object?> json) =>
+      _$DataModelFromJson(json);
 }

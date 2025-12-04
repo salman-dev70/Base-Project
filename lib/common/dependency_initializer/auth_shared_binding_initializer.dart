@@ -13,7 +13,9 @@ class DependencyInitializer {
     }
 
     if (!Get.isRegistered<DataManager>()) {
-      Get.lazyPut<DataManager>(() => DataManager(localApiClient: Get.find<LocalApiClient>()), fenix: false);
+      Get.lazyPut<DataManager>(
+          () => DataManager(localApiClient: Get.find<LocalApiClient>()),
+          fenix: false);
     }
   }
 }

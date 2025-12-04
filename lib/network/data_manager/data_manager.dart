@@ -14,9 +14,7 @@ All rights are reserved for this project.
 class DataManager extends DataManagerImp {
   late final LocalApiClient _localApiClient;
 
-  DataManager({
-    required LocalApiClient localApiClient
-  }) {
+  DataManager({required LocalApiClient localApiClient}) {
     _localApiClient = localApiClient;
   }
 
@@ -28,7 +26,6 @@ class DataManager extends DataManagerImp {
         .catchError((e) => _returnRunTimeTypeError(e));
   }
 
-
   MainResponse _returnRunTimeTypeError(e) {
     switch (e.runtimeType) {
       case DioException:
@@ -38,7 +35,6 @@ class DataManager extends DataManagerImp {
             response: ResponseModel(status: false, message: e.toString()));
     }
   }
-
 
   MainResponse _errorHandling(DioException e) {
     final errorResponse = e.response;
