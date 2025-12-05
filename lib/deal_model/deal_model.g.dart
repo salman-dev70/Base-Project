@@ -8,12 +8,12 @@ part of 'deal_model.dart';
 
 _$DealModelImpl _$$DealModelImplFromJson(Map<String, dynamic> json) =>
     _$DealModelImpl(
-      deals: (json['deals'] as List<dynamic>?)
-          ?.map((e) => Deal.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      response: json['response'] == null
+          ? null
+          : Response.fromJson(json['response'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$DealModelImplToJson(_$DealModelImpl instance) =>
     <String, dynamic>{
-      'deals': instance.deals,
+      'response': instance.response,
     };

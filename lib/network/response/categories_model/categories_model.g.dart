@@ -9,13 +9,13 @@ part of 'categories_model.dart';
 _$CategoriesModelImpl _$$CategoriesModelImplFromJson(
         Map<String, dynamic> json) =>
     _$CategoriesModelImpl(
-      categories: (json['categories'] as List<dynamic>?)
-          ?.map((e) => Category.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      response: json['response'] == null
+          ? null
+          : Response.fromJson(json['response'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$CategoriesModelImplToJson(
         _$CategoriesModelImpl instance) =>
     <String, dynamic>{
-      'categories': instance.categories,
+      'response': instance.response,
     };

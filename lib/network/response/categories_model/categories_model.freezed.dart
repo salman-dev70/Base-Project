@@ -20,7 +20,7 @@ CategoriesModel _$CategoriesModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CategoriesModel {
-  List<Category>? get categories => throw _privateConstructorUsedError;
+  Response? get response => throw _privateConstructorUsedError;
 
   /// Serializes this CategoriesModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -38,7 +38,9 @@ abstract class $CategoriesModelCopyWith<$Res> {
           CategoriesModel value, $Res Function(CategoriesModel) then) =
       _$CategoriesModelCopyWithImpl<$Res, CategoriesModel>;
   @useResult
-  $Res call({List<Category>? categories});
+  $Res call({Response? response});
+
+  $ResponseCopyWith<$Res>? get response;
 }
 
 /// @nodoc
@@ -56,14 +58,28 @@ class _$CategoriesModelCopyWithImpl<$Res, $Val extends CategoriesModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? categories = freezed,
+    Object? response = freezed,
   }) {
     return _then(_value.copyWith(
-      categories: freezed == categories
-          ? _value.categories
-          : categories // ignore: cast_nullable_to_non_nullable
-              as List<Category>?,
+      response: freezed == response
+          ? _value.response
+          : response // ignore: cast_nullable_to_non_nullable
+              as Response?,
     ) as $Val);
+  }
+
+  /// Create a copy of CategoriesModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ResponseCopyWith<$Res>? get response {
+    if (_value.response == null) {
+      return null;
+    }
+
+    return $ResponseCopyWith<$Res>(_value.response!, (value) {
+      return _then(_value.copyWith(response: value) as $Val);
+    });
   }
 }
 
@@ -75,7 +91,10 @@ abstract class _$$CategoriesModelImplCopyWith<$Res>
       __$$CategoriesModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<Category>? categories});
+  $Res call({Response? response});
+
+  @override
+  $ResponseCopyWith<$Res>? get response;
 }
 
 /// @nodoc
@@ -91,13 +110,13 @@ class __$$CategoriesModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? categories = freezed,
+    Object? response = freezed,
   }) {
     return _then(_$CategoriesModelImpl(
-      categories: freezed == categories
-          ? _value._categories
-          : categories // ignore: cast_nullable_to_non_nullable
-              as List<Category>?,
+      response: freezed == response
+          ? _value.response
+          : response // ignore: cast_nullable_to_non_nullable
+              as Response?,
     ));
   }
 }
@@ -105,25 +124,17 @@ class __$$CategoriesModelImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$CategoriesModelImpl implements _CategoriesModel {
-  _$CategoriesModelImpl({final List<Category>? categories})
-      : _categories = categories;
+  _$CategoriesModelImpl({this.response});
 
   factory _$CategoriesModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoriesModelImplFromJson(json);
 
-  final List<Category>? _categories;
   @override
-  List<Category>? get categories {
-    final value = _categories;
-    if (value == null) return null;
-    if (_categories is EqualUnmodifiableListView) return _categories;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
+  final Response? response;
 
   @override
   String toString() {
-    return 'CategoriesModel(categories: $categories)';
+    return 'CategoriesModel(response: $response)';
   }
 
   @override
@@ -131,14 +142,13 @@ class _$CategoriesModelImpl implements _CategoriesModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CategoriesModelImpl &&
-            const DeepCollectionEquality()
-                .equals(other._categories, _categories));
+            (identical(other.response, response) ||
+                other.response == response));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_categories));
+  int get hashCode => Object.hash(runtimeType, response);
 
   /// Create a copy of CategoriesModel
   /// with the given fields replaced by the non-null parameter values.
@@ -158,14 +168,13 @@ class _$CategoriesModelImpl implements _CategoriesModel {
 }
 
 abstract class _CategoriesModel implements CategoriesModel {
-  factory _CategoriesModel({final List<Category>? categories}) =
-      _$CategoriesModelImpl;
+  factory _CategoriesModel({final Response? response}) = _$CategoriesModelImpl;
 
   factory _CategoriesModel.fromJson(Map<String, dynamic> json) =
       _$CategoriesModelImpl.fromJson;
 
   @override
-  List<Category>? get categories;
+  Response? get response;
 
   /// Create a copy of CategoriesModel
   /// with the given fields replaced by the non-null parameter values.

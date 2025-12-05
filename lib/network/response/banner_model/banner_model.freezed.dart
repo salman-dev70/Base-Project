@@ -20,7 +20,7 @@ BannerModel _$BannerModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$BannerModel {
-  List<Banner>? get banners => throw _privateConstructorUsedError;
+  Response? get response => throw _privateConstructorUsedError;
 
   /// Serializes this BannerModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -38,7 +38,9 @@ abstract class $BannerModelCopyWith<$Res> {
           BannerModel value, $Res Function(BannerModel) then) =
       _$BannerModelCopyWithImpl<$Res, BannerModel>;
   @useResult
-  $Res call({List<Banner>? banners});
+  $Res call({Response? response});
+
+  $ResponseCopyWith<$Res>? get response;
 }
 
 /// @nodoc
@@ -56,14 +58,28 @@ class _$BannerModelCopyWithImpl<$Res, $Val extends BannerModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? banners = freezed,
+    Object? response = freezed,
   }) {
     return _then(_value.copyWith(
-      banners: freezed == banners
-          ? _value.banners
-          : banners // ignore: cast_nullable_to_non_nullable
-              as List<Banner>?,
+      response: freezed == response
+          ? _value.response
+          : response // ignore: cast_nullable_to_non_nullable
+              as Response?,
     ) as $Val);
+  }
+
+  /// Create a copy of BannerModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ResponseCopyWith<$Res>? get response {
+    if (_value.response == null) {
+      return null;
+    }
+
+    return $ResponseCopyWith<$Res>(_value.response!, (value) {
+      return _then(_value.copyWith(response: value) as $Val);
+    });
   }
 }
 
@@ -75,7 +91,10 @@ abstract class _$$BannerModelImplCopyWith<$Res>
       __$$BannerModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<Banner>? banners});
+  $Res call({Response? response});
+
+  @override
+  $ResponseCopyWith<$Res>? get response;
 }
 
 /// @nodoc
@@ -91,13 +110,13 @@ class __$$BannerModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? banners = freezed,
+    Object? response = freezed,
   }) {
     return _then(_$BannerModelImpl(
-      banners: freezed == banners
-          ? _value._banners
-          : banners // ignore: cast_nullable_to_non_nullable
-              as List<Banner>?,
+      response: freezed == response
+          ? _value.response
+          : response // ignore: cast_nullable_to_non_nullable
+              as Response?,
     ));
   }
 }
@@ -105,24 +124,17 @@ class __$$BannerModelImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$BannerModelImpl implements _BannerModel {
-  _$BannerModelImpl({final List<Banner>? banners}) : _banners = banners;
+  _$BannerModelImpl({this.response});
 
   factory _$BannerModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$BannerModelImplFromJson(json);
 
-  final List<Banner>? _banners;
   @override
-  List<Banner>? get banners {
-    final value = _banners;
-    if (value == null) return null;
-    if (_banners is EqualUnmodifiableListView) return _banners;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
+  final Response? response;
 
   @override
   String toString() {
-    return 'BannerModel(banners: $banners)';
+    return 'BannerModel(response: $response)';
   }
 
   @override
@@ -130,13 +142,13 @@ class _$BannerModelImpl implements _BannerModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$BannerModelImpl &&
-            const DeepCollectionEquality().equals(other._banners, _banners));
+            (identical(other.response, response) ||
+                other.response == response));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_banners));
+  int get hashCode => Object.hash(runtimeType, response);
 
   /// Create a copy of BannerModel
   /// with the given fields replaced by the non-null parameter values.
@@ -155,13 +167,13 @@ class _$BannerModelImpl implements _BannerModel {
 }
 
 abstract class _BannerModel implements BannerModel {
-  factory _BannerModel({final List<Banner>? banners}) = _$BannerModelImpl;
+  factory _BannerModel({final Response? response}) = _$BannerModelImpl;
 
   factory _BannerModel.fromJson(Map<String, dynamic> json) =
       _$BannerModelImpl.fromJson;
 
   @override
-  List<Banner>? get banners;
+  Response? get response;
 
   /// Create a copy of BannerModel
   /// with the given fields replaced by the non-null parameter values.

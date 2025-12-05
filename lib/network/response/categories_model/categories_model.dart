@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'category.dart';
+import 'response.dart';
 
 part 'categories_model.freezed.dart';
 part 'categories_model.g.dart';
@@ -9,7 +9,7 @@ part 'categories_model.g.dart';
 @freezed
 class CategoriesModel with _$CategoriesModel {
   factory CategoriesModel({
-    List<Category>? categories,
+    Response? response,
   }) = _CategoriesModel;
 
   factory CategoriesModel.fromJson(Map<String, dynamic> json) =>

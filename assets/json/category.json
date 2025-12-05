@@ -1,9 +1,13 @@
 {
-    "categories": [
-      { "id": 1, "name": "Men", "image": "assets/images/men.jpg" },
-      { "id": 2, "name": "Women", "image": "assets/images/women.jpg" },
-      { "id": 3, "name": "Kids", "image": "assets/images/kid.jpg" },
-      { "id": 4, "name": "Shoes", "image": "assets/images/shoes.jpg" }
-    ]
+  "response": {
+    "status": true,
+    "data": {
+      "categories": [
+        { "id": 1, "name": "Men", "image": "assets/images/men.jpg" },
+        { "id": 2, "name": "Women", "image": "assets/images/women.jpg" },
+        { "id": 3, "name": "Kids", "image": "assets/images/kid.jpg" },
+        { "id": 4, "name": "Shoes", "image": "assets/images/shoes.jpg" }
+      ]
+    }
   }
-  
+}

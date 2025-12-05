@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'banner.dart';
+import 'response.dart';
 
 part 'banner_model.freezed.dart';
 part 'banner_model.g.dart';
@@ -9,7 +9,7 @@ part 'banner_model.g.dart';
 @freezed
 class BannerModel with _$BannerModel {
   factory BannerModel({
-    List<Banner>? banners,
+    Response? response,
   }) = _BannerModel;
 
   factory BannerModel.fromJson(Map<String, dynamic> json) =>

@@ -26,6 +26,31 @@ class DataManager extends DataManagerImp {
         .catchError((e) => _returnRunTimeTypeError(e));
   }
 
+  @override
+  Future<MainResponse> getBanners() {
+    return _localApiClient.mockApiCall('banners');
+  }
+
+  @override
+  Future<MainResponse> getCategories() {
+    return _localApiClient.mockApiCall('category');
+  }
+
+  @override
+  Future<MainResponse> getDeals() {
+    return _localApiClient.mockApiCall('deals');
+  }
+
+  @override
+  Future<MainResponse> getProducts() {
+    return _localApiClient.mockApiCall('products');
+  }
+
+  @override
+  Future<MainResponse> getProfile() {
+    return _localApiClient.mockApiCall('profile');
+  }
+
   MainResponse _returnRunTimeTypeError(e) {
     switch (e.runtimeType) {
       case DioException:
