@@ -14,9 +14,7 @@ All rights are reserved for this project.
 class DataManager extends DataManagerImp {
   late final LocalApiClient _localApiClient;
 
-  DataManager({
-    required LocalApiClient localApiClient
-  }) {
+  DataManager({required LocalApiClient localApiClient}) {
     _localApiClient = localApiClient;
   }
 
@@ -28,6 +26,36 @@ class DataManager extends DataManagerImp {
         .catchError((e) => _returnRunTimeTypeError(e));
   }
 
+  @override
+  Future<MainResponse> getBanners() async {
+    return _localApiClient
+        .mockApiCall('banner')
+        .then((successResponse) => successResponse)
+        .catchError((e) => _returnRunTimeTypeError(e));
+  }
+
+  @override
+  Future<MainResponse> getCategories() async {
+    return _localApiClient
+        .mockApiCall('category')
+        .then((successResponse) => successResponse)
+        .catchError((e) => _returnRunTimeTypeError(e));
+  }
+
+  @override
+  Future<MainResponse> getDeals() {
+    return _localApiClient.mockApiCall('deals');
+  }
+
+  @override
+  Future<MainResponse> getProducts() {
+    return _localApiClient.mockApiCall('products');
+  }
+
+  @override
+  Future<MainResponse> getProfile() {
+    return _localApiClient.mockApiCall('profile');
+  }
 
   MainResponse _returnRunTimeTypeError(e) {
     switch (e.runtimeType) {
@@ -38,7 +66,6 @@ class DataManager extends DataManagerImp {
             response: ResponseModel(status: false, message: e.toString()));
     }
   }
-
 
   MainResponse _errorHandling(DioException e) {
     final errorResponse = e.response;

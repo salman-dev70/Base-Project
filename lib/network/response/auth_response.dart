@@ -1,9 +1,7 @@
-
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part'auth_response.freezed.dart';
-part'auth_response.g.dart';
+part 'auth_response.freezed.dart';
+part 'auth_response.g.dart';
 
 /*
 This File is Created by Faizan Saeed on 5/1/2025
@@ -44,6 +42,6 @@ class AuthResponse with _$AuthResponse {
     bool? isPassportSelected,
   }) = _AuthResponse;
 
-  factory AuthResponse.fromJson(Map<String, Object?> json)
-  => _$AuthResponseFromJson(json);
+  factory AuthResponse.fromJson(Map<String, Object?> json) =>
+      _$AuthResponseFromJson(json);
 }

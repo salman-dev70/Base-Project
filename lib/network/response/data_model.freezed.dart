@@ -21,6 +21,9 @@ DataModel _$DataModelFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$DataModel {
   AuthResponse? get authResponse => throw _privateConstructorUsedError;
+  List<Banner>? get banners => throw _privateConstructorUsedError;
+  List<Category>? get categories => throw _privateConstructorUsedError;
+  List<Product>? get products => throw _privateConstructorUsedError;
 
   /// Serializes this DataModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -37,7 +40,11 @@ abstract class $DataModelCopyWith<$Res> {
   factory $DataModelCopyWith(DataModel value, $Res Function(DataModel) then) =
       _$DataModelCopyWithImpl<$Res, DataModel>;
   @useResult
-  $Res call({AuthResponse? authResponse});
+  $Res call(
+      {AuthResponse? authResponse,
+      List<Banner>? banners,
+      List<Category>? categories,
+      List<Product>? products});
 
   $AuthResponseCopyWith<$Res>? get authResponse;
 }
@@ -58,12 +65,27 @@ class _$DataModelCopyWithImpl<$Res, $Val extends DataModel>
   @override
   $Res call({
     Object? authResponse = freezed,
+    Object? banners = freezed,
+    Object? categories = freezed,
+    Object? products = freezed,
   }) {
     return _then(_value.copyWith(
       authResponse: freezed == authResponse
           ? _value.authResponse
           : authResponse // ignore: cast_nullable_to_non_nullable
               as AuthResponse?,
+      banners: freezed == banners
+          ? _value.banners
+          : banners // ignore: cast_nullable_to_non_nullable
+              as List<Banner>?,
+      categories: freezed == categories
+          ? _value.categories
+          : categories // ignore: cast_nullable_to_non_nullable
+              as List<Category>?,
+      products: freezed == products
+          ? _value.products
+          : products // ignore: cast_nullable_to_non_nullable
+              as List<Product>?,
     ) as $Val);
   }
 
@@ -90,7 +112,11 @@ abstract class _$$DataModelImplCopyWith<$Res>
       __$$DataModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({AuthResponse? authResponse});
+  $Res call(
+      {AuthResponse? authResponse,
+      List<Banner>? banners,
+      List<Category>? categories,
+      List<Product>? products});
 
   @override
   $AuthResponseCopyWith<$Res>? get authResponse;
@@ -110,12 +136,27 @@ class __$$DataModelImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? authResponse = freezed,
+    Object? banners = freezed,
+    Object? categories = freezed,
+    Object? products = freezed,
   }) {
     return _then(_$DataModelImpl(
       authResponse: freezed == authResponse
           ? _value.authResponse
           : authResponse // ignore: cast_nullable_to_non_nullable
               as AuthResponse?,
+      banners: freezed == banners
+          ? _value._banners
+          : banners // ignore: cast_nullable_to_non_nullable
+              as List<Banner>?,
+      categories: freezed == categories
+          ? _value._categories
+          : categories // ignore: cast_nullable_to_non_nullable
+              as List<Category>?,
+      products: freezed == products
+          ? _value._products
+          : products // ignore: cast_nullable_to_non_nullable
+              as List<Product>?,
     ));
   }
 }
@@ -123,17 +164,53 @@ class __$$DataModelImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$DataModelImpl implements _DataModel {
-  const _$DataModelImpl({this.authResponse});
+  const _$DataModelImpl(
+      {this.authResponse,
+      final List<Banner>? banners,
+      final List<Category>? categories,
+      final List<Product>? products})
+      : _banners = banners,
+        _categories = categories,
+        _products = products;
 
   factory _$DataModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$DataModelImplFromJson(json);
 
   @override
   final AuthResponse? authResponse;
+  final List<Banner>? _banners;
+  @override
+  List<Banner>? get banners {
+    final value = _banners;
+    if (value == null) return null;
+    if (_banners is EqualUnmodifiableListView) return _banners;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<Category>? _categories;
+  @override
+  List<Category>? get categories {
+    final value = _categories;
+    if (value == null) return null;
+    if (_categories is EqualUnmodifiableListView) return _categories;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<Product>? _products;
+  @override
+  List<Product>? get products {
+    final value = _products;
+    if (value == null) return null;
+    if (_products is EqualUnmodifiableListView) return _products;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
 
   @override
   String toString() {
-    return 'DataModel(authResponse: $authResponse)';
+    return 'DataModel(authResponse: $authResponse, banners: $banners, categories: $categories, products: $products)';
   }
 
   @override
@@ -142,12 +219,21 @@ class _$DataModelImpl implements _DataModel {
         (other.runtimeType == runtimeType &&
             other is _$DataModelImpl &&
             (identical(other.authResponse, authResponse) ||
-                other.authResponse == authResponse));
+                other.authResponse == authResponse) &&
+            const DeepCollectionEquality().equals(other._banners, _banners) &&
+            const DeepCollectionEquality()
+                .equals(other._categories, _categories) &&
+            const DeepCollectionEquality().equals(other._products, _products));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, authResponse);
+  int get hashCode => Object.hash(
+      runtimeType,
+      authResponse,
+      const DeepCollectionEquality().hash(_banners),
+      const DeepCollectionEquality().hash(_categories),
+      const DeepCollectionEquality().hash(_products));
 
   /// Create a copy of DataModel
   /// with the given fields replaced by the non-null parameter values.
@@ -166,14 +252,23 @@ class _$DataModelImpl implements _DataModel {
 }
 
 abstract class _DataModel implements DataModel {
-  const factory _DataModel({final AuthResponse? authResponse}) =
-      _$DataModelImpl;
+  const factory _DataModel(
+      {final AuthResponse? authResponse,
+      final List<Banner>? banners,
+      final List<Category>? categories,
+      final List<Product>? products}) = _$DataModelImpl;
 
   factory _DataModel.fromJson(Map<String, dynamic> json) =
       _$DataModelImpl.fromJson;
 
   @override
   AuthResponse? get authResponse;
+  @override
+  List<Banner>? get banners;
+  @override
+  List<Category>? get categories;
+  @override
+  List<Product>? get products;
 
   /// Create a copy of DataModel
   /// with the given fields replaced by the non-null parameter values.

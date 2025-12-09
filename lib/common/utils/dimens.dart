@@ -1,9 +1,8 @@
-
 /*
 This File is Created by Faizan Saeed on 5/1/2025
 All rights are reserved for this project.
  */
-class Dimens{
+class Dimens {
   Dimens._();
   static const double d0 = 0;
   static const double d1 = 1;

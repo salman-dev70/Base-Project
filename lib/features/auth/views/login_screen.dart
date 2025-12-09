@@ -11,10 +11,10 @@ import '../../../common/utils/CustomColors.dart';
 import '../../../common/utils/dimens.dart';
 import '../../../common/utils/string_path.dart';
 import '../../../common/utils/string_resources.dart';
-import '../../../common/utils/utils.dart';
+
 import '../../../common/widgets/button_widget.dart';
 import '../../../common/widgets/text_form_widget.dart';
-import '../../../network/data_manager/data_manager.dart';
+
 import '../../../network/status/api_request_status.dart';
 import '../controller/login_controller.dart';
 
@@ -162,6 +162,7 @@ class LoginScreen extends StatelessWidget {
                               password:
                                   controller.passwordController.value.text);
                           controller.getAuthData(signInBody);
+                          Get.to(RouteNames.homeScreen);
                         } else {
                           // Show error messages or focus on the field with the error
                           controller.loading.value = false;

@@ -1,0 +1,33 @@
+{
+  "response": {
+    "status": true,
+    "data": {
+      "products": [
+        {
+          "id": 1,
+          "name": "Nike Air Max",
+          "image": "assets/images/shoes1.jpg",
+          "price": 2500,
+          "isFavorite": false,
+          "rating": 4.5
+        },
+        {
+          "id": 2,
+          "name": "Puma Runner",
+          "image": "assets/images/shoes2.jpg",
+          "price": 3200,
+          "isFavorite": false,
+          "rating": 4.2
+        },
+        {
+          "id": 3,
+          "name": "Adidas Casual",
+          "image": "assets/images/shoes3.jpg",
+          "price": 2800,
+          "isFavorite": false,
+          "rating": 4.0
+        }
+      ]
+    }
+  }
+}

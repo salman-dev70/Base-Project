@@ -12,4 +12,9 @@ class StringsResource {
   static const strDontHaveAnAccount = "Don't have an Account";
   static const strSignup = "Sign up";
   static const strHintPassword = "Hint Password";
+  static const strHome = "Home";
+  static const strCategories = "Categories";
+  static const strDeals = "Deals";
+  static const strProducts = "Products";
+  static const strProfile = "Profile";
 }

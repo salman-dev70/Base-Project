@@ -16,7 +16,7 @@ class LocalApiClient {
 
   Future<MainResponse> mockApiCall(String file) async {
     final resourcePath = _jsonDir + file + _jsonExtension;
-    // console(resourcePath);
+
     String data = await rootBundle.loadString(resourcePath);
     final jsonResult = json.decode(data);
     return MainResponse.fromJson(jsonResult);
