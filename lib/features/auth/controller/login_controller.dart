@@ -84,10 +84,8 @@ class LoginController extends GetxController {
     passwordError.value = null;
     loading.value = false;
 
-    // Reset API request status
     apiRequestStatus.value = InitialApiRequestStatus();
 
-    // Clear any fetched authentication response
     authResponse.value = null;
   }
 }

@@ -11,19 +11,15 @@ _$DataModelImpl _$$DataModelImplFromJson(Map<String, dynamic> json) =>
       authResponse: json['authResponse'] == null
           ? null
           : AuthResponse.fromJson(json['authResponse'] as Map<String, dynamic>),
-      banners: json['banners'] == null
-          ? null
-          : BannerModel.fromJson(json['banners'] as Map<String, dynamic>),
-      categories: json['categories'] == null
-          ? null
-          : CategoriesModel.fromJson(
-              json['categories'] as Map<String, dynamic>),
-      deals: json['deals'] == null
-          ? null
-          : DealsModel.fromJson(json['deals'] as Map<String, dynamic>),
-      products: json['products'] == null
-          ? null
-          : ProductModel.fromJson(json['products'] as Map<String, dynamic>),
+      banners: (json['banners'] as List<dynamic>?)
+          ?.map((e) => Banner.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      categories: (json['categories'] as List<dynamic>?)
+          ?.map((e) => Category.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      products: (json['products'] as List<dynamic>?)
+          ?.map((e) => Product.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$$DataModelImplToJson(_$DataModelImpl instance) =>
@@ -31,6 +27,5 @@ Map<String, dynamic> _$$DataModelImplToJson(_$DataModelImpl instance) =>
       'authResponse': instance.authResponse,
       'banners': instance.banners,
       'categories': instance.categories,
-      'deals': instance.deals,
       'products': instance.products,
     };

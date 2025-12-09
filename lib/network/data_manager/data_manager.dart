@@ -27,13 +27,19 @@ class DataManager extends DataManagerImp {
   }
 
   @override
-  Future<MainResponse> getBanners() {
-    return _localApiClient.mockApiCall('banners');
+  Future<MainResponse> getBanners() async {
+    return _localApiClient
+        .mockApiCall('banner')
+        .then((successResponse) => successResponse)
+        .catchError((e) => _returnRunTimeTypeError(e));
   }
 
   @override
-  Future<MainResponse> getCategories() {
-    return _localApiClient.mockApiCall('category');
+  Future<MainResponse> getCategories() async {
+    return _localApiClient
+        .mockApiCall('category')
+        .then((successResponse) => successResponse)
+        .catchError((e) => _returnRunTimeTypeError(e));
   }
 
   @override

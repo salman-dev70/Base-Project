@@ -1,5 +1,5 @@
 import 'package:base_project_flutter_getx/network/data_manager/data_manager.dart';
-import 'package:base_project_flutter_getx/network/service/Mock_service.dart';
+
 import 'package:base_project_flutter_getx/network/service/local_api_client.dart';
 import 'package:get/get.dart';
 

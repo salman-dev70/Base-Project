@@ -35,50 +35,42 @@ class HomeView extends GetView<HomeController> {
               SizedBox(
                 height: 180,
                 child: Obx(() {
-                  final banners =
-                      controller.banners.value.response?.data?.banners ?? [];
-                  if (banners.isEmpty) return const SizedBox();
-                  return ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: banners.length,
-                    itemBuilder: (_, index) {
-                      final item = banners[index];
-                      return Container(
-                        width: 300,
-                        margin: const EdgeInsets.only(right: 12),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          image: DecorationImage(
-                            image: AssetImage(item.image ?? ''),
-                            fit: BoxFit.cover,
+                  if (controller.isLoading.value) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  if (controller.banners.isEmpty) {
+                    return const Center(child: Text('No banners available'));
+                  }
+
+                  return SizedBox(
+                    height: 180,
+                    child: ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: controller.banners.length,
+                      itemBuilder: (context, index) {
+                        final banner = controller.banners[index];
+
+                        return Card(
+                          elevation: 4,
+                          margin: const EdgeInsets.only(right: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Colors.black26,
-                              blurRadius: 6,
-                              offset: Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        alignment: Alignment.bottomLeft,
-                        padding: const EdgeInsets.all(12),
-                        child: Text(
-                          item.title ?? '',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                            shadows: [
-                              Shadow(
-                                blurRadius: 6,
-                                color: Colors.black54,
-                                offset: Offset(0, 2),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Container(
+                              width: 300,
+                              child: Image.asset(
+                                banner.image ?? '',
+                                fit: BoxFit.cover,
                               ),
-                            ],
+                            ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   );
                 }),
               ),
@@ -91,20 +83,23 @@ class HomeView extends GetView<HomeController> {
                 style: theme.textTheme.titleLarge
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
+
               const SizedBox(height: 10),
+
               SizedBox(
-                height: 100,
+                height: 110,
                 child: Obx(() {
-                  final categories =
-                      controller.categories.value.response?.data?.categories ??
-                          [];
-                  if (categories.isEmpty) return const SizedBox();
+                  final cats = controller.categories;
+
+                  if (cats.isEmpty) return const SizedBox();
+
                   return ListView.separated(
                     scrollDirection: Axis.horizontal,
-                    itemCount: categories.length,
+                    itemCount: cats.length,
                     separatorBuilder: (_, __) => const SizedBox(width: 12),
                     itemBuilder: (_, index) {
-                      final cat = categories[index];
+                      final cat = cats[index];
+
                       return Column(
                         children: [
                           Container(
@@ -120,16 +115,19 @@ class HomeView extends GetView<HomeController> {
                                 ),
                               ],
                             ),
-                            child: Image.asset(
-                              cat.image ?? '',
-                              height: 60,
-                              width: 60,
-                              fit: BoxFit.cover,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: Image.asset(
+                                cat.image ?? "",
+                                height: 60,
+                                width: 60,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            cat.name ?? '',
+                            cat.name ?? "",
                             style: const TextStyle(fontSize: 14),
                           ),
                         ],
@@ -141,43 +139,6 @@ class HomeView extends GetView<HomeController> {
 
               const SizedBox(height: 20),
 
-              /// DEALS
-              Text(
-                StringsResource.strDeals,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 10),
-              Obx(() {
-                final deals =
-                    controller.deals.value.response?.data?.deals ?? [];
-                if (deals.isEmpty) return const SizedBox();
-                return Column(
-                  children: deals.map((deal) {
-                    return Card(
-                      elevation: 3,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
-                      margin: const EdgeInsets.symmetric(vertical: 6),
-                      child: ListTile(
-                        leading: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Image.asset(
-                            deal.image ?? '',
-                            height: 50,
-                            width: 50,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        title: Text(deal.name ?? ''),
-                        subtitle: Text(
-                            "Old: Rs ${deal.oldPrice ?? 0}   New: Rs ${deal.newPrice ?? 0}"),
-                      ),
-                    );
-                  }).toList(),
-                );
-              }),
-
               const SizedBox(height: 20),
 
               /// PRODUCTS
@@ -187,12 +148,13 @@ class HomeView extends GetView<HomeController> {
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
+
               Obx(() {
-                // Pehle products list ko safely extract karo
                 final products =
-                    controller.products.value.response?.data?.products ?? [];
+                    controller.products; // Observable list of products
 
                 if (products.isEmpty) return const SizedBox();
+
                 return GridView.builder(
                   physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
@@ -200,10 +162,12 @@ class HomeView extends GetView<HomeController> {
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
                     childAspectRatio: 0.8,
                   ),
                   itemBuilder: (_, index) {
                     final p = products[index];
+
                     return Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -249,41 +213,6 @@ class HomeView extends GetView<HomeController> {
               }),
 
               const SizedBox(height: 20),
-
-              /// PROFILE
-              Text(
-                StringsResource.strProfile,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
-              Obx(() {
-                final auth =
-                    controller.profile.value.response?.data?.authResponse;
-                if (auth == null) return const SizedBox();
-                return ListTile(
-                  leading: ClipRRect(
-                    borderRadius: BorderRadius.circular(25),
-                    child: Image.asset(
-                      auth.avatar ?? 'assets/images/default.png',
-                      height: 50,
-                      width: 50,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  title: Text(
-                    auth.fullName ?? '',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  subtitle: Text(auth.email ?? ''),
-                  trailing: Text(
-                    auth.city ?? '',
-                    style: const TextStyle(fontSize: 15),
-                  ),
-                );
-              }),
-
-              const SizedBox(height: 30),
             ],
           ),
         );

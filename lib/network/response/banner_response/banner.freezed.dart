@@ -124,7 +124,7 @@ class __$$BannerImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$BannerImpl implements _Banner {
-  _$BannerImpl({this.id, this.image, this.title});
+  const _$BannerImpl({this.id, this.image, this.title});
 
   factory _$BannerImpl.fromJson(Map<String, dynamic> json) =>
       _$$BannerImplFromJson(json);
@@ -172,8 +172,8 @@ class _$BannerImpl implements _Banner {
 }
 
 abstract class _Banner implements Banner {
-  factory _Banner({final int? id, final String? image, final String? title}) =
-      _$BannerImpl;
+  const factory _Banner(
+      {final int? id, final String? image, final String? title}) = _$BannerImpl;
 
   factory _Banner.fromJson(Map<String, dynamic> json) = _$BannerImpl.fromJson;
 

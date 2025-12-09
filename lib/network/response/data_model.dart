@@ -1,8 +1,7 @@
-import 'package:base_project_flutter_getx/network/response/banner_model/banner_model.dart';
-import 'package:base_project_flutter_getx/network/response/categories_model/categories_model.dart';
-
-import 'package:base_project_flutter_getx/network/response/deals_model/deals_model.dart';
-import 'package:base_project_flutter_getx/network/response/product_model/product_model.dart';
+import 'package:base_project_flutter_getx/network/response/banner_response/banner.dart';
+import 'package:base_project_flutter_getx/network/response/category_response/category.dart';
+import 'package:base_project_flutter_getx/network/response/deals_response/deal.dart';
+import 'package:base_project_flutter_getx/network/response/product_response/product.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -15,10 +14,9 @@ part 'data_model.g.dart';
 class DataModel with _$DataModel {
   const factory DataModel({
     AuthResponse? authResponse,
-    BannerModel? banners,
-    CategoriesModel? categories,
-    DealsModel? deals,
-    ProductModel? products,
+    List<Banner>? banners,
+    List<Category>? categories,
+    List<Product>? products,
   }) = _DataModel;
 
   factory DataModel.fromJson(Map<String, dynamic> json) =>

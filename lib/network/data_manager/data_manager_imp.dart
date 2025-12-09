@@ -9,7 +9,7 @@ abstract class DataManagerImp {
   Future<MainResponse> signIn(AuthRequestBody signInBody);
   Future<MainResponse> getBanners();
   Future<MainResponse> getCategories();
-  Future<MainResponse> getDeals();
-  Future<MainResponse> getProducts();
-  Future<MainResponse> getProfile();
+  // Future<MainResponse> getDeals();
+  // Future<MainResponse> getProducts();
+  // Future<MainResponse> getProfile();
 }
